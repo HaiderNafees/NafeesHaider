@@ -3,64 +3,87 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Nafees Haider — Frontend Engineer from Islamabad, Pakistan specializing in React, Next.js, TypeScript and modern web technologies. Building fast, responsive, user-friendly web applications." />
-    <meta name="keywords" content="Nafees Haider, Frontend Developer, React Developer, TypeScript, JavaScript, Web Development, Portfolio, Islamabad" />
+    <title>Nafees Haider — Frontend Developer &amp; Web Developer</title>
+    <meta
+      name="description"
+      content="Nafees Haider is a frontend developer in Islamabad, Pakistan, building responsive web applications with React, TypeScript, Next.js and WordPress — with a focus on AI and automation."
+    />
+    <meta
+      name="keywords"
+      content="Nafees Haider, frontend developer, web developer, React, TypeScript, Next.js, WordPress, Python automation, Islamabad, portfolio"
+    />
     <meta name="author" content="Nafees Haider" />
-    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0A1E3C" media="(prefers-color-scheme: dark)" />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Nafees Haider | Frontend Engineer" />
-    <meta property="og:description" content="Frontend Engineer specializing in React, Next.js and TypeScript. Fast, modern, responsive web experiences." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://nafeeshaider.vercel.app/" />
-    <meta property="og:image" content="https://iili.io/3IdLevn.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nafees Haider | Frontend Engineer" />
-    <meta name="twitter:description" content="Frontend Engineer specializing in React, Next.js and TypeScript." />
-    <meta name="twitter:image" content="https://iili.io/3IdLevn.png" />
+    <meta name="theme-color" content="#F2EFE7" />
+
     <link rel="canonical" href="https://nafeeshaider.vercel.app/" />
-    <link rel="icon" href="https://iili.io/3IdLevn.png" type="image/png" sizes="32x32 48x48 64x64 96x96" />
-    <title>Nafees Haider | Frontend Engineer</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nafees Haider" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://nafeeshaider.vercel.app/" />
+    <meta property="og:title" content="Nafees Haider — Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Frontend developer building responsive web applications with React, TypeScript and WordPress — with a focus on AI and automation."
+    />
+    <meta property="og:image" content="https://nafeeshaider.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nafees Haider — frontend developer portfolio" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nafees Haider — Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Frontend developer building responsive web applications with React, TypeScript and WordPress."
+    />
+    <meta name="twitter:image" content="https://nafeeshaider.vercel.app/og.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Nafees Haider",
-      "jobTitle": "Frontend Engineer",
-      "address": { "@type": "PostalAddress", "addressLocality": "Islamabad", "addressCountry": "PK" },
-      "url": "https://nafeeshaider.vercel.app/",
-      "sameAs": [
-        "https://github.com/HaiderNafees",
-        "https://www.linkedin.com/in/nafeeshaider07/"
-      ],
-      "knowsAbout": ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Material-UI", "Front-End Development"],
-      "image": "https://iili.io/3IdLevn.png"
-    }
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Nafees Haider",
+        "jobTitle": "Frontend Developer",
+        "description": "Frontend developer building web applications with React, TypeScript and WordPress, with a focus on AI and automation.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Islamabad",
+          "addressCountry": "PK"
+        },
+        "url": "https://nafeeshaider.vercel.app/",
+        "email": "mailto:haidernafees161@gmail.com",
+        "sameAs": [
+          "https://github.com/HaiderNafees",
+          "https://www.linkedin.com/in/nafeeshaider07/"
+        ],
+        "knowsAbout": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Angular",
+          "Tailwind CSS",
+          "WordPress",
+          "Python",
+          "PostgreSQL",
+          "AI automation"
+        ],
+        "image": "https://nafeeshaider.vercel.app/og.png"
+      }
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <script>
-      // Apply the stored theme before first paint to avoid a flash of the wrong theme.
-      (function () {
-        var theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch (e) {}
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

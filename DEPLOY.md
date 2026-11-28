@@ -1,30 +1,22 @@
 # Deploy Guide — nafeeshaider.vercel.app
 
-The site is a **Vite + React (JavaScript)** app wired to **Vercel** via GitHub.
-Pushing to `main` triggers an automatic build & deploy.
+The site is a **Vite + React (JavaScript)** single page, deployed on **Vercel**
+from the `main` branch of
+[`HaiderNafees/NafeesHaider`](https://github.com/HaiderNafees/NafeesHaider).
+Pushing to `main` triggers a production build automatically.
 
 ---
 
-## Push your changes
+## Local development
 
 ```bash
-git add -A
-git commit -m "Redesign: white + deep navy editorial theme, scroll-reveal animations"
-git push origin main
-```
-
-Vercel detects the push → builds → updates **https://nafeeshaider.vercel.app/** (usually within 1–2 minutes).
-
-## Local preview before pushing
-
-```bash
-npm install       # only needed after pulling new deps
+npm install
 npm run dev       # http://localhost:5174
-npm run build     # verify production build passes
-npm run preview   # serve the dist/ build locally
+npm run build     # production build → dist/
+npm run preview   # serve the built site locally
 ```
 
-## Build settings (already configured on Vercel)
+## Vercel build settings
 
 | Setting | Value |
 |---|---|
@@ -32,16 +24,37 @@ npm run preview   # serve the dist/ build locally
 | Build command | `npm run build` |
 | Output directory | `dist` |
 | Install command | `npm install` |
-| Node version | 18+ (set via `package.json` engines or Vercel dashboard) |
+| Node version | 20.19+ (declared in `package.json` engines) |
 
-## Rollback
+No environment variables are required.
 
-Vercel keeps every deployment. In the Vercel dashboard:
-**Deployments → pick a previous build → ⋯ → Promote to Production.**
+## What is dynamic
+
+- **GitHub section** — reads the public GitHub API in the browser
+  (`api.github.com`), caches the response in `sessionStorage` for 30 minutes,
+  and falls back to a verified snapshot if the API is unavailable or
+  rate-limited. No token is used or exposed.
+- **Contact form** — posts JSON directly to Formspree
+  (`https://formspree.io/f/mgvaklqo`). No server or key is required.
+- **Project previews** — local screenshots of the live deployments in
+  `public/work/`, captured in November 2026. Refresh them when a project's
+  homepage changes.
 
 ## Notes
 
-- Dependencies are minimal: `lucide-react` (icons) + `tailwindcss` (styling).
-- Scroll animations use the native Intersection Observer — no animation libraries.
-- No environment variables are required — the contact form posts directly to Formspree.
-- Fonts load from Google Fonts (`Playfair Display` + `Inter`), preconnected in `index.html`.
+- Design tokens, type and layout live in `src/index.css`. The site uses a
+  hand-written CSS system — no Tailwind or PostCSS plugin step.
+- All copy and project facts are in `src/data/portfolio.js` — keep it in sync
+  with the repositories.
+- `public/404.html` is served by Vercel for unknown paths.
+- `prefers-reduced-motion` disables the marquee, drift motion and reveal
+  transitions.
+- `source-map-js` is pinned to `1.2.1` via `overrides`: the 1.2.4 release hangs
+  on `require` under Node 24, which blocks the tooling from loading.
+
+## Rollback
+
+Vercel keeps every deployment. In the dashboard:
+**Deployments → choose a previous build → ⋯ → Promote to Production.**
+The previous design is preserved on the `main` history and on the
+`redesign/editorial-2026` branch.

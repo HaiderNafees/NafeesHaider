@@ -1,33 +1,31 @@
-import FallingStars from './components/FallingStars';
+import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Marquee from './components/Marquee';
 import About from './components/About';
-import Experience from './components/Experience';
 import Projects from './components/Projects';
-import GitHubActivity from './components/GitHubActivity';
-import Skills from './components/Skills';
-import Testimonials from './components/Testimonials';
+import Capabilities from './components/Capabilities';
+import Timeline from './components/Timeline';
+import GitHubSection from './components/GitHubSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-/**
- * APP — single-page portfolio.
- * White + deep navy editorial design; every section reveals
- * once via the lightweight ScrollReveal (Intersection Observer).
- */
 export default function App() {
   return (
     <>
-      <FallingStars />
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <ScrollProgress />
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
+        <Marquee />
         <About />
-        <Experience />
         <Projects />
-        <GitHubActivity />
-        <Skills />
-        <Testimonials />
+        <Capabilities />
+        <Timeline />
+        <GitHubSection />
         <Contact />
       </main>
       <Footer />

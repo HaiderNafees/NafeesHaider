@@ -1,44 +1,36 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
-
-const GITHUB_URL = 'https://github.com/HaiderNafees';
-const LINKEDIN_URL = 'https://www.linkedin.com/in/nafeeshaider07/';
-const EMAIL = 'haidernafees161@gmail.com';
-
-const SOCIALS = [
-  { icon: Github, url: GITHUB_URL, label: 'GitHub' },
-  { icon: Linkedin, url: LINKEDIN_URL, label: 'LinkedIn' },
-  { icon: Mail, url: `mailto:${EMAIL}`, label: 'Email' },
-];
+import { social } from '../data/portfolio';
+import { ArrowUp } from './Icons';
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer py-12">
-      <div className="container flex flex-col items-center gap-8 text-center">
-        <blockquote className="footer-quote">
-          &ldquo;The only way to do great work is to love what you do.&rdquo;
-          <cite>— Steve Jobs</cite>
-        </blockquote>
-
-        <div className="flex gap-4">
-          {SOCIALS.map(({ icon: Icon, url, label }) => (
-            <a
-              key={label}
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="footer-social"
-            >
-              <Icon size={18} />
-            </a>
-          ))}
-        </div>
-
-        <p className="text-[0.85rem] text-muted">
-          © {year} Nafees Haider · Built with React &amp; Vite
+    <footer className="footer">
+      <div className="shell">
+        <p className="footer__wordmark" aria-hidden="true">
+          Nafees Haider
         </p>
+
+        <div className="footer__row">
+          <p className="footer__meta" style={{ margin: 0 }}>
+            <span>Designed and developed with care.</span>
+            <span>© {year} Nafees Haider</span>
+            <span>Islamabad, PK</span>
+          </p>
+
+          <div className="footer__socials">
+            <a href={social.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a href={social.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <a href={`mailto:${social.email}`}>Email</a>
+            <a href="#top" aria-label="Back to top">
+              Top <ArrowUp size={10} />
+            </a>
+          </div>
+        </div>
       </div>
     </footer>
   );

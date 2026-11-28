@@ -1,94 +1,115 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import ThemeToggle from './ThemeToggle';
+import { useEffect, useState } from 'react';
+import { social } from '../data/portfolio';
+import { ArrowUpRight } from './Icons';
 
-const NAV_LINKS = ['About', 'Experience', 'Projects', 'Skills', 'Contact'];
+const LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
+  { label: 'Capabilities', href: '#capabilities' },
+  { label: 'Timeline', href: '#timeline' },
+  { label: 'GitHub', href: '#github' },
+  { label: 'Contact', href: '#contact' },
+];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollTo = (id) => {
-    setMobileOpen(false);
-    const el = document.getElementById(id.toLowerCase());
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const goHome = (event) => {
+    event.preventDefault();
+    setOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <>
-      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        <div className="navbar__inner">
-          <a
-            href="#hero"
-            className="navbar__logo"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          >
-            NH<span style={{ color: 'var(--accent-text)' }}>.</span>
+      <header className={`header${scrolled ? ' is-scrolled' : ''}`}>
+        <div className="header__inner">
+          <a href="#top" className="brand" onClick={goHome} aria-label="Nafees Haider — back to top">
+            Nafees Haider<span className="brand__dot">.</span>
           </a>
 
-          <ul className="hidden md:flex items-center gap-1 list-none">
-            {NAV_LINKS.map((link) => (
-              <li key={link}>
-                <a
-                  href={`#${link.toLowerCase()}`}
-                  className="nav-link"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo(link);
-                  }}
-                >
-                  {link}
-                </a>
-              </li>
+          <nav className="nav" aria-label="Primary">
+            {LINKS.map((link) => (
+              <a key={link.href} href={link.href} className="nav__link">
+                {link.label}
+              </a>
             ))}
-          </ul>
+          </nav>
 
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
+          <div className="header__actions">
             <a
-              href="https://github.com/HaiderNafees"
+              className="header__cta"
+              href={social.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-cta hidden md:inline-flex"
             >
               GitHub
             </a>
             <button
               type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
-              aria-expanded={mobileOpen}
-              className="nav-burger md:hidden"
+              className={`burger${open ? ' is-open' : ''}`}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((value) => !value)}
             >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              <span />
+              <span />
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      <div className={`mobile-menu ${mobileOpen ? 'open' : ''}`}>
-        {NAV_LINKS.map((link) => (
+      <div
+        id="mobile-menu"
+        className={`mobile-menu${open ? ' is-open' : ''}`}
+        aria-hidden={!open}
+      >
+        {LINKS.map((link, index) => (
           <a
-            key={link}
-            href={`#${link.toLowerCase()}`}
-            className="mobile-link"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollTo(link);
-            }}
+            key={link.href}
+            className="mobile-menu__link"
+            href={link.href}
+            tabIndex={open ? 0 : -1}
+            onClick={() => setOpen(false)}
           >
-            {link}
+            <small>{String(index + 1).padStart(2, '0')}</small>
+            {link.label}
           </a>
         ))}
+        <div className="mobile-menu__foot">
+          <a href={`mailto:${social.email}`}>{social.email}</a>
+          <a
+            href={social.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+          >
+            github.com/HaiderNafees <ArrowUpRight />
+          </a>
+        </div>
       </div>
     </>
   );

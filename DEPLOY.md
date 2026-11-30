@@ -46,7 +46,11 @@ No environment variables are required.
   hand-written CSS system — no Tailwind or PostCSS plugin step.
 - All copy and project facts are in `src/data/portfolio.js` — keep it in sync
   with the repositories.
-- `public/404.html` is served by Vercel for unknown paths.
+- `public/404.html` is served by Vercel for unknown paths and follows the
+  device colour scheme.
+- Themes default to `prefers-color-scheme`; the header toggle stores an
+  explicit choice under the `nh-theme` key. A pre-paint script in `index.html`
+  applies it before React mounts, so there is no wrong-theme flash.
 - `prefers-reduced-motion` disables the marquee, drift motion and reveal
   transitions.
 - `source-map-js` is pinned to `1.2.1` via `overrides`: the 1.2.4 release hangs

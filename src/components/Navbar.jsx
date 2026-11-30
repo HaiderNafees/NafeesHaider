@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { social } from '../data/portfolio';
 import { ArrowUpRight } from './Icons';
+import ThemeToggle from './ThemeToggle';
 
 const LINKS = [
   { label: 'About', href: '#about' },
@@ -59,6 +60,7 @@ export default function Navbar() {
           </nav>
 
           <div className="header__actions">
+            <ThemeToggle />
             <a
               className="header__cta"
               href={social.github}

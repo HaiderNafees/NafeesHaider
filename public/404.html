@@ -6,6 +6,8 @@
     <meta name="robots" content="noindex" />
     <title>Page not found — Nafees Haider</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#F2EFE7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E0E0C" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,6 +22,17 @@
         --accent: #ac4727;
         --line: rgba(18, 18, 16, 0.18);
         --gutter: clamp(20px, 4.6vw, 64px);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0e0e0c;
+          --ink: #ece7db;
+          --muted: #8b8476;
+          --accent: #d97852;
+          --line: rgba(236, 231, 219, 0.18);
+          color-scheme: dark;
+        }
       }
       * { box-sizing: border-box; }
       html, body { height: 100%; }

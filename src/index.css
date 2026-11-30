@@ -65,6 +65,7 @@ button {
   --muted-on-ink: rgba(239, 235, 225, 0.56);
   --line-on-ink: rgba(239, 235, 225, 0.16);
   --line-on-ink-soft: rgba(239, 235, 225, 0.08);
+  --nav-bg: rgba(242, 239, 231, 0.92);
 
   /* Type */
   --font-display: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -77,6 +78,27 @@ button {
   --max-w: 1440px;
 
   color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #0e0e0c;
+  --paper-2: #141412;
+  --ink: #ece7db;
+  --ink-soft: #b3ac9d;
+  --muted: #8b8476;
+  --line: rgba(236, 231, 219, 0.18);
+  --line-soft: rgba(236, 231, 219, 0.1);
+  --accent: #d97852;
+
+  --ink-bg: #171714;
+  --ink-bg-2: #1e1e1a;
+  --paper-on-ink: #ece7db;
+  --muted-on-ink: rgba(236, 231, 219, 0.56);
+  --line-on-ink: rgba(236, 231, 219, 0.16);
+  --line-on-ink-soft: rgba(236, 231, 219, 0.08);
+  --nav-bg: rgba(14, 14, 12, 0.92);
+
+  color-scheme: dark;
 }
 
 * {
@@ -318,7 +340,7 @@ textarea {
 .btn--light {
   background: var(--paper-on-ink);
   border-color: var(--paper-on-ink);
-  color: var(--ink);
+  color: var(--ink-bg);
 }
 .btn--light:hover {
   background: transparent;
@@ -361,7 +383,7 @@ textarea {
   border-bottom: 1px solid transparent;
 }
 .header.is-scrolled {
-  background: rgba(242, 239, 231, 0.92);
+  background: var(--nav-bg);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom-color: var(--line-soft);
@@ -427,7 +449,10 @@ textarea {
 }
 
 .header__cta {
-  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 16px;
   border: 1px solid var(--line);
   font-family: var(--font-mono);
   font-size: 0.64rem;
@@ -439,6 +464,29 @@ textarea {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.theme-toggle:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.theme-toggle svg {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.theme-toggle:hover svg {
+  transform: rotate(18deg);
 }
 
 .burger {
@@ -904,7 +952,7 @@ textarea {
   gap: 7px;
   padding: 8px 12px;
   background: var(--paper-on-ink);
-  color: var(--ink);
+  color: var(--ink-bg);
   font-family: var(--font-mono);
   font-size: 0.58rem;
   letter-spacing: 0.1em;
@@ -1970,6 +2018,17 @@ textarea {
 /* ============================================================
    REDUCED MOTION
    ============================================================ */
+
+/* Theme change is a quiet surface cross-fade, not a page repaint flash. */
+body,
+.section,
+.footer,
+.marquee,
+.mobile-menu,
+.header.is-scrolled {
+  transition: background-color 0.45s ease, color 0.45s ease,
+    border-color 0.45s ease;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
